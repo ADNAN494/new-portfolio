@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::selection {
+  background: #e89b5a;
+  color: #0b1417;
+}
+
+body {
+  background-image: radial-gradient(
+      900px 500px at 85% -10%,
+      rgba(111, 227, 193, 0.06),
+      transparent 60%
+    ),
+    radial-gradient(800px 500px at -10% 20%, rgba(232, 155, 90, 0.07), transparent 60%);
+}
+
+/* faint dot grid behind the hero */
+.dotgrid {
+  background-image: radial-gradient(rgba(236, 244, 242, 0.10) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+}
+
+/* marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 28s linear infinite;
+  width: max-content;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* blinking caret on the JSON card */
+@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .caret { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+:focus-visible {
+  outline: 2px solid #e89b5a;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
